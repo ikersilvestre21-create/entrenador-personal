@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MARC TRAINING · Entrenador Personal Barcelona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f0e8;
+      --cream: #ede7d9;
+      --accent: #c8a96e;
+      --accent-dark: #a8893e;
+      --gray: #2a2a2a;
+      --mid: #888;
+      --font-head: 'Barlow Condensed', sans-serif;
+      --font-body: 'Lora', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 4vw;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,169,110,0.15);
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      opacity: 0.7;
+      transition: opacity .2s, color .2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 10rem 4vw 6rem 8vw;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(4rem, 8vw, 8.5rem);
+      font-weight: 900;
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+      animation: fadeUp .8s .1s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-family: var(--font-head);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: rgba(245,240,232,0.7);
+      max-width: 400px;
+      margin-bottom: 3rem;
+      animation: fadeUp .8s .2s ease both;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 1rem;
+      background: var(--accent);
+      color: var(--black);
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1.1rem 2.4rem;
+      border: none; cursor: pointer;
+      transition: background .25s, transform .2s;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .hero-cta:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .hero-cta svg { transition: transform .2s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-stats {
+      display: flex; gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(200,169,110,0.2);
+      animation: fadeUp .8s .4s ease both;
+    }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-family: var(--font-head);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+      margin-top: 0.3rem;
+    }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-image::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to right, var(--black) 0%, transparent 40%);
+    }
+    .hero-image .img-bg {
+      width: 100%; height: 100%;
+      background:
+        linear-gradient(160deg, #1a1408 0%, #0a0a0a 50%, #1a1005 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Geometric athlete silhouette */
+    .silhouette {
+      width: 340px; height: 520px;
+      position: relative;
+      opacity: 0.9;
+      animation: fadeIn 1.2s .3s ease both;
+    }
+    .silhouette svg { width: 100%; height: 100%; }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(200,169,110,0.12);
+      border: 1px solid rgba(200,169,110,0.4);
+      padding: .8rem 1.5rem;
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+      z-index: 3;
+    }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--accent);
+      padding: 1.2rem 0;
+      overflow: hidden;
+    }
+    .strip-inner {
+      display: flex; gap: 4rem;
+      animation: scroll-strip 20s linear infinite;
+      width: max-content;
+    }
+    .strip-item {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .strip-item::before { content: '◆'; font-size: 0.5rem; }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 9rem 8vw;
+      position: relative;
+    }
+    .about::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 8vw; right: 8vw;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200,169,110,0.3), transparent);
+    }
+    .about-label {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+    .about-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.5rem, 4vw, 4.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      margin-bottom: 2.5rem;
+    }
+    .about-title em { font-style: italic; color: var(--accent); }
+    .about-left { padding-right: 5vw; }
+    .about-right { padding-left: 2vw; padding-top: 5rem; }
+    .about-text {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(245,240,232,0.7);
+      margin-bottom: 1.5rem;
+    }
+    .about-certifications {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+      margin-top: 2.5rem;
+    }
+    .cert-tag {
+      border: 1px solid rgba(200,169,110,0.35);
+      color: var(--accent);
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: .45rem 1rem;
+    }
+    .about-quote {
+      font-size: 1.5rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: rgba(245,240,232,0.85);
+      border-left: 3px solid var(--accent);
+      padding-left: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .about-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 1rem;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      background: var(--gray);
+      padding: 9rem 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+    .services::before {
+      content: 'SERVICIOS';
+      position: absolute;
+      right: -2rem; top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      font-family: var(--font-head);
+      font-size: 9rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      color: rgba(200,169,110,0.04);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 5rem;
+    }
+    .section-label {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.5rem, 4.5vw, 5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.9;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .service-card {
+      background: var(--black);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+      cursor: default;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .service-card:hover { background: #111; }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-num {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      opacity: 0.6;
+    }
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .service-name {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .service-desc {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: rgba(245,240,232,0.55);
+    }
+    .service-price {
+      margin-top: 2rem;
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .service-price span {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      opacity: 0.6;
+      text-transform: uppercase;
+    }
+
+    /* ── PROCESS ── */
+    .process {
+      padding: 9rem 8vw;
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3rem;
+      margin-top: 5rem;
+    }
+    .step { position: relative; }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 1.5rem; right: -1.5rem;
+      width: 3rem; height: 1px;
+      background: rgba(200,169,110,0.3);
+    }
+    .step-num {
+      font-family: var(--font-head);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(200,169,110,0.15);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .step-title {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+    .step-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.55);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: var(--cream);
+      color: var(--black);
+      padding: 9rem 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonials .section-title { color: var(--black); }
+    .testimonials .section-label { color: var(--accent-dark); }
+    .testimonials::before {
+      content: '"';
+      position: absolute;
+      right: 5vw; top: 4rem;
+      font-family: var(--font-head);
+      font-size: 25rem;
+      font-weight: 900;
+      color: rgba(168,137,62,0.07);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .testimonial-card {
+      background: white;
+      padding: 2.5rem;
+      border-left: 3px solid var(--accent);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .t-stars {
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 0.1rem;
+      margin-bottom: 1.2rem;
+    }
+    .t-text {
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: #333;
+      margin-bottom: 1.8rem;
+      font-style: italic;
+    }
+    .t-author {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .t-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+    .t-name {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--black);
+    }
+    .t-meta {
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 0.2rem;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      padding: 9rem 8vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      border-top: 1px solid rgba(200,169,110,0.15);
+    }
+    .cta-title {
+      font-family: var(--font-head);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.92;
+    }
+    .cta-title em { font-style: italic; color: var(--accent); }
+    .cta-sub {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.6);
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: .5rem; }
+    .form-label {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+    }
+    .form-input, .form-select, .form-textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,169,110,0.25);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: .85rem 1.1rem;
+      transition: border-color .2s, background .2s;
+      outline: none;
+      appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(245,240,232,0.25); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      background: rgba(200,169,110,0.07);
+    }
+    .form-select { cursor: pointer; }
+    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1.2rem 2.5rem;
+      transition: background .2s, transform .15s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .form-note {
+      font-size: 0.8rem;
+      color: rgba(245,240,232,0.35);
+      margin-top: .5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      padding: 4rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(200,169,110,0.1);
+    }
+    .footer-brand {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .footer-info {
+      font-size: 0.82rem;
+      color: rgba(245,240,232,0.3);
+      text-align: center;
+      line-height: 1.8;
+    }
+    .footer-links {
+      display: flex; gap: 1.5rem;
+    }
+    .footer-links a {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.35);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.85);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--gray);
+      border: 1px solid rgba(200,169,110,0.3);
+      padding: 3.5rem;
+      max-width: 460px;
+      width: 90%;
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform .3s;
+    }
+    .modal-overlay.active .modal { transform: translateY(0); }
+    .modal-icon { font-size: 3rem; margin-bottom: 1.5rem; }
+    .modal-title {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    .modal-text {
+      font-size: 0.97rem;
+      line-height: 1.75;
+      color: rgba(245,240,232,0.7);
+      margin-bottom: 2rem;
+    }
+    .modal-close {
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: .9rem 2rem;
+      transition: background .2s;
+    }
+    .modal-close:hover { background: var(--accent-dark); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 0.9; }
+    }
+    @keyframes scroll-strip {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { display: none; }
+      .hero-text { padding: 9rem 6vw 6rem; }
+      .about { grid-template-columns: 1fr; }
+      .about-left { padding-right: 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .step:not(:last-child)::after { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .cta-section { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 2rem; text-align: center; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Marc Training</div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#metodo">Método</a></li>
+    <li><a href="#testimonios">Resultados</a></li>
+    <li><a href="#contacto">Contactar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Entrenador Personal · Barcelona</p>
+    <h1 class="hero-title">
+      TU<br>MEJOR<br><em>VERSIÓN</em><br>EMPIEZA<br>AQUÍ
+    </h1>
+    <p class="hero-sub">
+      Entrenamiento personalizado, metodología científica y resultados reales. Más de 200 clientes transformados en Barcelona.
+    </p>
+    <a href="#contacto" class="hero-cta">
+      Primera sesión gratis
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Clientes</div>
+      </div>
+      <div>
+        <div class="stat-num">8</div>
+        <div class="stat-label">Años exp.</div>
+      </div>
+      <div>
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Satisfacción</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="img-bg">
+      <div class="silhouette">
+        <svg viewBox="0 0 340 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Geometric athlete figure -->
+          <circle cx="170" cy="72" r="38" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.4)" stroke-width="1.5"/>
+          <circle cx="170" cy="72" r="28" fill="rgba(200,169,110,0.2)"/>
+          <!-- Body -->
+          <path d="M130 130 L100 240 L120 242 L145 170 L145 300 L155 300 L155 200 L165 240 L165 300 L175 300 L175 240 L185 200 L185 300 L195 300 L195 170 L220 242 L240 240 L210 130 Z" fill="rgba(200,169,110,0.18)" stroke="rgba(200,169,110,0.5)" stroke-width="1"/>
+          <!-- Legs -->
+          <path d="M145 300 L130 420 L150 422 L165 340 L180 422 L200 420 L185 300 Z" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.4)" stroke-width="1"/>
+          <!-- Arms -->
+          <path d="M130 130 L80 200 L88 215 L135 160 Z" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.35)" stroke-width="1"/>
+          <path d="M210 130 L260 200 L252 215 L205 160 Z" fill="rgba(200,169,110,0.15)" stroke="rgba(200,169,110,0.35)" stroke-width="1"/>
+          <!-- Weight bar -->
+          <line x1="50" y1="195" x2="290" y2="195" stroke="rgba(200,169,110,0.6)" stroke-width="3" stroke-linecap="round"/>
+          <rect x="50" y="182" width="28" height="26" rx="3" fill="rgba(200,169,110,0.25)" stroke="rgba(200,169,110,0.5)" stroke-width="1.5"/>
+          <rect x="262" y="182" width="28" height="26" rx="3" fill="rgba(200,169,110,0.25)" stroke="rgba(200,169,110,0.5)" stroke-width="1.5"/>
+          <!-- Grid decoration -->
+          <line x1="0" y1="480" x2="340" y2="480" stroke="rgba(200,169,110,0.15)" stroke-width="1"/>
+          <line x1="0" y1="460" x2="340" y2="460" stroke="rgba(200,169,110,0.08)" stroke-width="1"/>
+          <line x1="170" y1="120" x2="170" y2="0" stroke="rgba(200,169,110,0.1)" stroke-width="1" stroke-dasharray="4 4"/>
+          <!-- Decorative circles -->
+          <circle cx="170" cy="260" r="90" stroke="rgba(200,169,110,0.06)" stroke-width="1" fill="none"/>
+          <circle cx="170" cy="260" r="130" stroke="rgba(200,169,110,0.04)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-badge">📍 Barcelona · Presencial & Online</div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">Entrenamiento Personalizado</span>
+    <span class="strip-item">Nutrición Deportiva</span>
+    <span class="strip-item">Pérdida de Peso</span>
+    <span class="strip-item">Hipertrofia Muscular</span>
+    <span class="strip-item">Preparación Física</span>
+    <span class="strip-item">Online & Presencial</span>
+    <span class="strip-item">Entrenamiento Personalizado</span>
+    <span class="strip-item">Nutrición Deportiva</span>
+    <span class="strip-item">Pérdida de Peso</span>
+    <span class="strip-item">Hipertrofia Muscular</span>
+    <span class="strip-item">Preparación Física</span>
+    <span class="strip-item">Online & Presencial</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-left">
+    <p class="about-label">Sobre mí</p>
+    <h2 class="about-title">
+      CIENCIA,<br>DISCIPLINA<br>Y <em>RESULTADOS</em>
+    </h2>
+    <div class="about-certifications">
+      <span class="cert-tag">NSCA-CSCS</span>
+      <span class="cert-tag">INEFC Barcelona</span>
+      <span class="cert-tag">Nutrición Deportiva</span>
+      <span class="cert-tag">Postural & Biomec.</span>
+    </div>
+  </div>
+  <div class="about-right">
+    <blockquote class="about-quote">
+      "No vendo promesas. Vendo un método probado, trabajo duro y la transformación que siempre quisiste."
+      <cite>— Marc Solà, Entrenador Personal</cite>
+    </blockquote>
+    <p class="about-text">
+      Soy Marc, licenciado en Ciencias del Deporte por el INEFC de Barcelona y certificado por la NSCA. Llevo más de 8 años ayudando a personas reales a alcanzar sus metas: perder grasa, ganar músculo, recuperarse de lesiones o simplemente sentirse mejor en su propio cuerpo.
+    </p>
+    <p class="about-text">
+      Mi enfoque combina evidencia científica actualizada con programas 100% individualizados. Porque tu cuerpo es único, y tu plan de entrenamiento también debería serlo.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Lo que ofrezco</p>
+      <h2 class="section-title">SERVICIOS</h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <p class="service-num">01</p>
+      <span class="service-icon">🏋️</span>
+      <h3 class="service-name">Entrenamiento Presencial</h3>
+      <p class="service-desc">Sesiones 1 a 1 en Barcelona. Seguimiento total de tu técnica, progresión y motivación. Instalaciones premium en Eixample y Gràcia.</p>
+      <p class="service-price">Desde 60€ <span>/ sesión</span></p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">02</p>
+      <span class="service-icon">💻</span>
+      <h3 class="service-name">Entrenamiento Online</h3>
+      <p class="service-desc">Programa personalizado, videollamadas semanales y seguimiento continuo por app. Sin límites geográficos, con resultados reales.</p>
+      <p class="service-price">Desde 150€ <span>/ mes</span></p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">03</p>
+      <span class="service-icon">🥗</span>
+      <h3 class="service-name">Plan Nutricional</h3>
+      <p class="service-desc">Asesoramiento nutricional personalizado adaptado a tu estilo de vida y objetivos. Sin dietas imposibles, con comida real que disfrutas.</p>
+      <p class="service-price">Desde 80€ <span>/ mes</span></p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">04</p>
+      <span class="service-icon">🔥</span>
+      <h3 class="service-name">Programa Pérdida de Grasa</h3>
+      <p class="service-desc">Protocolo de 12 semanas para pérdida de grasa sostenible combinando entrenamiento de fuerza, cardio estratégico y nutrición.</p>
+      <p class="service-price">Desde 280€ <span>/ 4 semanas</span></p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">05</p>
+      <span class="service-icon">💪</span>
+      <h3 class="service-name">Transformación Muscular</h3>
+      <p class="service-desc">Programa de hipertrofia muscular basado en periodización científica. Más masa, más fuerza, mejor composición corporal.</p>
+      <p class="service-price">Desde 280€ <span>/ 4 semanas</span></p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">06</p>
+      <span class="service-icon">🧘</span>
+      <h3 class="service-name">Rehabilitación & Postura</h3>
+      <p class="service-desc">Evaluación postural, corrección de disfunciones y entrenamiento funcional. Adiós al dolor de espalda, vuelta al movimiento.</p>
+      <p class="service-price">Desde 70€ <span>/ sesión</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="metodo">
+  <p class="section-label">Mi metodología</p>
+  <h2 class="section-title">EL MÉTODO</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Evaluación inicial</h3>
+      <p class="step-desc">Análisis completo de tu condición física, historial, objetivos y estilo de vida. La base de todo plan de éxito.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Plan personalizado</h3>
+      <p class="step-desc">Diseño de tu programa exclusivo: entrenamiento, nutrición y estrategias de recuperación adaptadas a ti.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Ejecución & seguimiento</h3>
+      <p class="step-desc">Entrenamos, medimos y ajustamos constantemente. Cada semana mejoramos el plan basándonos en tu progreso real.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Resultados duraderos</h3>
+      <p class="step-desc">No solo alcanzas tu objetivo, aprendes a mantenerlo. Te doy las herramientas para ser independiente a largo plazo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonios">
+  <p class="section-label">Lo que dicen mis clientes</p>
+  <h2 class="section-title" style="color:var(--black)">RESULTADOS<br>REALES</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">
+        "En 4 meses con Marc perdí 12 kilos y gané una confianza que no había tenido en años. No es solo un entrenador, es alguien que realmente se preocupa por ti."
+      </p>
+      <div class="t-author">
+        <div class="t-avatar">LM</div>
+        <div>
+          <div class="t-name">Laura Martínez</div>
+          <div class="t-meta">Pérdida de peso · Barcelona</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">
+        "Llevo 2 años trabajando con Marc online. Mi progreso en fuerza ha sido brutal. La comunicación es constante y el plan siempre está actualizado a mis necesidades."
+      </p>
+      <div class="t-author">
+        <div class="t-avatar">JP</div>
+        <div>
+          <div class="t-name">Jordi Puig</div>
+          <div class="t-meta">Hipertrofia · Online</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">
+        "Tenía una hernia lumbar y pensé que nunca podría volver a entrenar. Marc diseñó un programa adaptado y hoy entreno sin dolor. Ha cambiado mi vida."
+      </p>
+      <div class="t-author">
+        <div class="t-avatar">AC</div>
+        <div>
+          <div class="t-name">Ana Castelló</div>
+          <div class="t-meta">Rehabilitación · Eixample</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contacto">
+  <div>
+    <h2 class="cta-title">
+      EMPIEZA<br>HOY.<br><em>Sin excusas.</em>
+    </h2>
+    <p class="cta-sub">
+      La primera consulta es gratuita y sin compromiso. Cuéntame tu objetivo y te explico exactamente cómo vamos a conseguirlo juntos.
+    </p>
+  </div>
+  <div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-input" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Teléfono</label>
+          <input type="tel" class="form-input" placeholder="+34 600 000 000" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="tu@email.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Objetivo principal</label>
+        <select class="form-select form-input">
+          <option value="" disabled selected>Selecciona tu objetivo</option>
+          <option>Pérdida de grasa</option>
+          <option>Ganar músculo</option>
+          <option>Mejorar rendimiento deportivo</option>
+          <option>Rehabilitación / postura</option>
+          <option>Salud general</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">¿Algo más que quieras contarme?</label>
+        <textarea class="form-textarea" placeholder="Cuéntame un poco sobre ti y tu situación actual..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Solicitar sesión gratuita →</button>
+      <p class="form-note">Sin spam. Sin compromiso. Respondo en menos de 24h.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Marc Training</div>
+  <div class="footer-info">
+    Barcelona, Cataluña<br>
+    hola@marctraining.es · +34 612 345 678
+  </div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Política de privacidad</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h3 class="modal-title">¡Solicitud enviada!</h3>
+    <p class="modal-text">
+      Genial, he recibido tu mensaje. Me pondré en contacto contigo en menos de 24 horas para agendar tu primera sesión gratuita.<br><br>
+      <strong>¡Tu transformación empieza hoy!</strong>
+    </p>
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('active')">Perfecto, gracias</button>
+  </div>
+</div>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('modal').classList.add('active');
+  }
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal')) {
+      document.getElementById('modal').classList.remove('active');
+    }
+  }
+
+  // Subtle scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .step, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
